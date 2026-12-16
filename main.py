@@ -66,8 +66,8 @@ class MyClient(discord.Client):
         if message.author.id not in config.exempt_users:
             for word in config.bannedWords:
                 if word.upper() in sanitize(message_upper):
-                    await message.author.timeout(datetime.timedelta(minutes=1))
                     await message.reply("L slurs")
+                    await message.author.timeout(datetime.timedelta(minutes=1))
                     print("banned")
                     break
         if has_nootice(message_upper):
