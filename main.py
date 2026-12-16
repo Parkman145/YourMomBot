@@ -83,8 +83,9 @@ class MyClient(discord.Client):
             await message.channel.send("no")
         if message_upper == "NO" and random_chance(0.2):
             await message.channel.send("yes")
-        if message_upper == "TYPE SHIT":
-            await message.channel.send("shit")
+        if message_upper.startswith("TYPE"):
+            response = message.content[:4].strip()
+            await message.channel.send(response)
     async def on_member_join(self, user: discord.User):
         if user.id == 480093469818355713:
             guild = self.get_guild(1509394634768646224)
