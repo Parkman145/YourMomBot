@@ -67,7 +67,7 @@ class MyClient(discord.Client):
             for word in config.bannedWords:
                 if word.upper() in sanitize(message_upper):
                     await message.author.timeout(datetime.timedelta(minutes=1))
-                    message.reply("L slurs")
+                    await message.reply("L slurs")
                     print("banned")
                     break
         if has_nootice(message_upper):
